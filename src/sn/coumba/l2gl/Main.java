@@ -11,7 +11,6 @@ import sn.coumba.l2gl.app.fonction.Transformation;
 import sn.coumba.l2gl.app.fonction.Comparaison;
 
 public class Main {
-
     public static void main(String[] args) {
 
         Calendar d1 = Calendar.getInstance();
@@ -25,13 +24,13 @@ public class Main {
         Chauffeur c2 = new Chauffeur(2, "Mohamed", "Ndiaye", d2, Permis.C, Etat.DISPO);
         Chauffeur c3 = new Chauffeur(3, "Coumba", "Ndiaye", d3, Permis.B, Etat.INDISPO);
 
-        Vehicule v1 = new Vehicule("DK-123-AA", TypeVehicule.LEGER, "Toyota", Etat.DISPO, 2020);
-        Vehicule v2 = new Vehicule("DK-456-BB", TypeVehicule.LOURD, "Mercedes", Etat.DISPO, 2015);
-        Vehicule v3 = new Vehicule("DK-789-CC", TypeVehicule.LEGER, "Renault", Etat.INDISPO, 2018);
-        Vehicule v4 = new Vehicule("DK-321-DD", TypeVehicule.LOURD, "Volvo", Etat.INDISPO, 2012);
+        Vehicule v1 = new Vehicule("DK-123-AA", Type.LEGER, "Toyota", Etat.DISPO, 2020);
+        Vehicule v2 = new Vehicule("DK-456-BB", Type.LOURD, "Mercedes", Etat.DISPO, 2015);
+        Vehicule v3 = new Vehicule("DK-789-CC", Type.LEGER, "Renault", Etat.INDISPO, 2018);
+        Vehicule v4 = new Vehicule("DK-321-DD", Type.LOURD, "Volvo", Etat.INDISPO, 2012);
 
         Verification<Chauffeur, Vehicule> peutConduire = (chauffeur, vehicule) -> {
-            if (vehicule.getType() == TypeVehicule.LEGER) {
+            if (vehicule.getType() == Type.LEGER) {
                 return chauffeur.getPermis() == Permis.B || chauffeur.getPermis() == Permis.A;
             } else {
                 return chauffeur.getPermis() == Permis.A;
@@ -80,10 +79,10 @@ public class Main {
 
         System.out.println("Comparaison âge c1 / c2 : " + comparerAgeChauffeur.comparer(c1, c2));
 
-        Comparaison<Vehicule> comparerTypeVehicule = (veh1, veh2) ->
+        Comparaison<Vehicule> comparerType = (veh1, veh2) ->
                 veh1.getType().compareTo(veh2.getType());
 
-        System.out.println("Comparaison type v1 / v2 : " + comparerTypeVehicule.comparer(v1, v2));
+        System.out.println("Comparaison type v1 / v2 : " + comparerType.comparer(v1, v2));
 
         Verification<Chauffeur, Vehicule> affectationPossible = (chauffeur, vehicule) ->
                 peutConduire.tester(chauffeur, vehicule) && sontDisponibles.tester(chauffeur, vehicule);
